@@ -38,7 +38,7 @@ android {
             buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8080\"")
         }
         debug {
-            buildConfigField("String", "BASE_URL", "\"$debugBaseUrl\"")
+            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8080\"")
         }
     }
     compileOptions {
@@ -70,11 +70,13 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
+    implementation(libs.converter.gson)
     implementation(libs.logging.interceptor)
     implementation(libs.retrofit)
     implementation(libs.moshi)
     implementation(libs.moshiConverter)
     ksp(libs.moshiCodegen)
+    implementation(libs.moshiCodegen)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
