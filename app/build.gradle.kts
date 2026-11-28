@@ -1,9 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+
+// Debug builds talk to a backend on the dev machine. 10.0.2.2 only reaches it from the emulator;
+// a physical device needs the machine's LAN address, set as `taskcal.baseUrl` in local.properties.
+val debugBaseUrl = Properties()
+    .apply { rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load) }
+    .getProperty("taskcal.baseUrl", "http://10.0.2.2:8080")
 
 android {
     namespace = "inc.dimasic.taskcal"
@@ -25,6 +33,7 @@ android {
         release {
             optimization {
                 enable = false
+
             }
             buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8080\"")
         }
@@ -66,6 +75,7 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.moshi)
     implementation(libs.moshiConverter)
+    ksp(libs.moshiCodegen)
     implementation(libs.moshiCodegen)
 
     testImplementation(libs.junit)

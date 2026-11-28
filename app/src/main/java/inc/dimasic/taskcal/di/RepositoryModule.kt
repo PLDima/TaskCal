@@ -5,6 +5,7 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import inc.dimasic.taskcal.data.repository.ActivitiesRepository
+import inc.dimasic.taskcal.data.repository.ApiRemoteRepository
 import inc.dimasic.taskcal.data.repository.DataStoreSettingsRepository
 import inc.dimasic.taskcal.data.repository.HealthConnectActivitiesRepository
 import inc.dimasic.taskcal.data.repository.HealthConnectWeightRepository
@@ -24,4 +25,6 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun weightRepository(impl: HealthConnectWeightRepository): WeightRepository
+
+    abstract fun remoteRepository(impl: ApiRemoteRepository): RemoteRepository
 }
