@@ -4,7 +4,7 @@ import inc.dimasic.taskcal.data.remote.DeviceTokenStore
 import inc.dimasic.taskcal.data.remote.RemoteException
 import inc.dimasic.taskcal.data.remote.TaskCalApi
 import inc.dimasic.taskcal.data.remote.model.DeviceAuthRequestDto
-import inc.dimasic.taskcal.data.remote.model.ProblemDto
+import inc.dimasic.taskcal.data.remote.model.ServerErrorDto
 import inc.dimasic.taskcal.data.remote.model.toDomain
 import inc.dimasic.taskcal.data.remote.model.toDto
 import inc.dimasic.taskcal.data.remote.toRemoteException
@@ -27,7 +27,7 @@ class ApiRemoteRepository @Inject constructor(
     moshi: Moshi,
 ) : RemoteRepository {
 
-    private val problemAdapter = moshi.adapter(ProblemDto::class.java)
+    private val problemAdapter = moshi.adapter(ServerErrorDto::class.java)
 
     override suspend fun health() = call { api.health() }
 

@@ -1,6 +1,6 @@
 package inc.dimasic.taskcal.data.remote
 
-import inc.dimasic.taskcal.data.remote.model.ProblemDto
+import inc.dimasic.taskcal.data.remote.model.ServerErrorDto
 import com.squareup.moshi.JsonAdapter
 import java.io.IOException
 import retrofit2.HttpException
@@ -28,7 +28,7 @@ sealed class RemoteException(message: String, cause: Throwable? = null) : Except
 }
 
 /** Reads the `problem+json` body the server sends with every error, when there is one. */
-internal fun HttpException.toRemoteException(problemAdapter: JsonAdapter<ProblemDto>): RemoteException {
+internal fun HttpException.toRemoteException(problemAdapter: JsonAdapter<ServerErrorDto>): RemoteException {
     val problem = runCatching { response()?.errorBody()?.string()?.let(problemAdapter::fromJson) }.getOrNull()
     val message = problem?.errors?.takeIf { it.isNotEmpty() }?.joinToString()
         ?: problem?.detail

@@ -7,7 +7,7 @@ import com.squareup.moshi.JsonClass
  * broken validation rule at once, not just the first.
  */
 @JsonClass(generateAdapter = true)
-data class ProblemDto(
+data class ServerErrorDto(
     val type: String? = null,
     val title: String? = null,
     val status: Int? = null,

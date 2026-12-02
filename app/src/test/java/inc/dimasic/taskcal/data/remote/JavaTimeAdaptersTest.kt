@@ -1,7 +1,7 @@
 package inc.dimasic.taskcal.data.remote
 
 import inc.dimasic.taskcal.data.remote.model.FoodEntryDto
-import inc.dimasic.taskcal.data.remote.model.ProblemDto
+import inc.dimasic.taskcal.data.remote.model.ServerErrorDto
 import inc.dimasic.taskcal.data.remote.model.TaskDto
 import inc.dimasic.taskcal.domain.model.MealType
 import inc.dimasic.taskcal.domain.model.Priority
@@ -94,7 +94,7 @@ class JavaTimeAdaptersTest {
 
     @Test
     fun `an error body lists every broken rule`() {
-        val problem = moshi.adapter(ProblemDto::class.java).fromJson(
+        val problem = moshi.adapter(ServerErrorDto::class.java).fromJson(
             """{"type":"about:blank","title":"Validation failed","status":400,"detail":null,"errors":["a","b"]}""",
         )!!
 
